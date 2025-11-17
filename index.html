@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Keuangan Harian LENGKAP V2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Catatan Keuangan Harian 💰</h1>
+        
+        <div class="summary-section">
+            <h2>Saldo Saat Ini: <span id="currentBalance">Rp 0</span></h2>
+            
+            <div class="totals-container">
+                <div class="total-box income-box">
+                    <h4>Pemasukan Total</h4>
+                    <span id="incomeTotal">Rp 0</span>
+                </div>
+                
+                <div class="total-box expense-box">
+                    <h4>Pengeluaran Total</h4>
+                    <span id="expenseTotal">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Ringkasan Bulan Ini</h3>
+                <canvas id="financeChart" width="400" height="150"></canvas>
+            </div>
+        </div>
+        
+        <div class="budget-section">
+            <h3>🎯 Pengaturan Anggaran Bulanan</h3>
+            <select id="budgetCategoryInput">
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Makanan">Makanan & Minuman</option>
+                <option value="Transportasi">Transportasi</option>
+                <option value="Tagihan">Tagihan & Utilitas</option>
+                <option value="Belanja">Belanja</option>
+                <option value="Hiburan">Hiburan</option>
+                <option value="Lain-lain">Lain-lain</option>
+            </select>
+            <input type="number" id="budgetAmountInput" placeholder="Anggaran Maksimum (Rp)">
+            <button onclick="setBudget()">Set Anggaran</button>
+        </div>
+        
+        <div class="export-section">
+            <button onclick="exportToCSV()">💾 Ekspor Data ke CSV</button>
+        </div>
+
+        <div class="form-section">
+            <h3>Tambah Transaksi Baru</h3>
+            <input type="date" id="dateInput" value="">
+            
+            <select id="categoryInput">
+                <option value="">-- Pilih Kategori (Opsional) --</option>
+                <option value="Gaji">Gaji / Penghasilan</option>
+                <option value="Makanan">Makanan & Minuman</option>
+                <option value="Transportasi">Transportasi</option>
+                <option value="Tagihan">Tagihan & Utilitas</option>
+                <option value="Belanja">Belanja</option>
+                <option value="Hiburan">Hiburan</option>
+                <option value="Lain-lain">Lain-lain</option>
+            </select>
+
+            <input type="text" id="descInput" placeholder="Deskripsi Detail Transaksi (Opsional)"> 
+            <input type="number" id="amountInput" placeholder="Jumlah (misal: 50000)" required>
+            
+            <select id="typeInput">
+                <option value="income">Pemasukan (+)</option>
+                <option value="expense">Pengeluaran (-)</option>
+            </select>
+            
+            <button onclick="addTransaction()">Tambahkan</button>
+        </div>
+
+        <div class="filter-section">
+            <h3>Saring Transaksi</h3>
+            <input type="text" id="searchInput" placeholder="Cari Deskripsi/Kategori..."> <select id="filterTypeInput"> 
+                <option value="all">Semua Tipe</option>
+                <option value="income">Pemasukan</option>
+                <option value="expense">Pengeluaran</option>
+            </select>
+            <input type="date" id="filterDateInput">
+            <button id="clearFilterButton">Reset Filter</button>
+        </div>
+
+        <div class="daily-summary-section" id="dailySummaryContainer" style="display: none;">
+            <h3 id="dailyDate"></h3>
+            <div class="daily-totals-container">
+                <div>
+                    <h4>Pemasukan Harian</h4>
+                    <span id="dailyIncomeTotal">Rp 0</span>
+                </div>
+                <div>
+                    <h4>Pengeluaran Harian</h4>
+                    <span id="dailyExpenseTotal">Rp 0</span>
+                </div>
+                <div>
+                    <h4>Saldo Harian</h4>
+                    <span id="dailyBalanceTotal">Rp 0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="transactions-list">
+            <h3>Riwayat Transaksi</h3>
+            <ul id="transactionList">
+                </ul>
+        </div>
+
+        <div class="category-report">
+            <h3>📊 Laporan Pengeluaran Kategori (Bulan Ini)</h3>
+            <p style="font-size: 0.9em; text-align: center;">Bandingkan Pengeluaran dengan Anggaran Maksimum Anda.</p>
+            <ul id="categoryReportList">
+                </ul>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
